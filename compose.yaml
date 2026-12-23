@@ -1,0 +1,15 @@
+services:
+  daybreak:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-3000}:3000"
+    environment:
+      TZ: ${TZ:-UTC}
+      DAYBREAK_PASSWORD: ${DAYBREAK_PASSWORD:-}
+      SYSLOG_HOST: ${SYSLOG_HOST:-}
+      SYSLOG_PORT: ${SYSLOG_PORT:-514}
+    volumes:
+      - data:/data
+volumes:
+  data:
